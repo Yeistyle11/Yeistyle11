@@ -161,8 +161,6 @@ def write(name, content):
 # =====================================================================
 def header():
     H = 360
-    # Mismo encuadre del avatar de GitHub, en blanco y negro
-    photo, _ = img_b64(Path(__file__).with_name("avatar.jpg"), 300, 82, gray=True)
     import random
     rnd = random.Random(11)
     nodes = [(rnd.uniform(20, W - 20), rnd.uniform(20, H - 20)) for _ in range(34)]
@@ -208,15 +206,41 @@ def header():
             f'<animate attributeName="x" values="{tx};{tx};{tx+full:.1f};{tx+full:.1f};{tx};{tx}" keyTimes="{kt}" dur="{total}s" repeatCount="indefinite"/>'
             f'<animate attributeName="opacity" values="0;1;1;1;1;0" keyTimes="0;{s:.4f};{e_type:.4f};{e_hold:.4f};{e_del:.4f};{min(e_del+0.0001,1):.4f}" '
             f'dur="{total}s" repeatCount="indefinite" calcMode="discrete"/></rect>')
-    # Cursor fijo bajo el texto: subrayado parpadeante tipo terminal
-    cx_, cy_, r = 815, 180, 108
+    # Ventana de terminal con una respuesta JSON (en lugar de una segunda foto:
+    # GitHub ya muestra el avatar junto al README)
+    k, sv, pn, nb = SKY, ACCENT, TEXT, "#f7c76b"
+    json_lines = [
+        [("{", pn)],
+        [('  "rol"', k), (": ", pn), ('"Desarrollador Backend"', sv), (",", pn)],
+        [('  "empresa"', k), (": ", pn), ('"Mántum Tecnología"', sv), (",", pn)],
+        [('  "experiencia"', k), (": ", pn), ('"2,5 años"', sv), (",", pn)],
+        [('  "stack"', k), (": [", pn), ('"PHP"', sv), (", ", pn), ('"NestJS"', sv), (", ", pn), ('"TS"', sv), ("],", pn)],
+        [('  "datos"', k), (": [", pn), ('"PostgreSQL"', sv), (", ", pn), ('"MySQL"', sv), ("],", pn)],
+        [('  "devops"', k), (": [", pn), ('"Docker"', sv), (", ", pn), ('"AWS"', sv), ("],", pn)],
+        [('  "disponible"', k), (": ", pn), ("true", nb)],
+        [("}", pn)],
+    ]
+    TX, TY, TW, TH = 600, 52, 362, 258
+    term = [f'<g class="fade" {delay(0.6)}>'
+            f'<rect x="{TX}" y="{TY}" width="{TW}" height="{TH}" rx="12" fill="{CARD}" fill-opacity="0.94" stroke="{BORDER}"/>'
+            f'<path d="M{TX} {TY+12} a12 12 0 0 1 12 -12 h{TW-24} a12 12 0 0 1 12 12 v22 h-{TW} z" fill="{BG}" fill-opacity="0.7"/>'
+            f'<line x1="{TX}" y1="{TY+34}" x2="{TX+TW}" y2="{TY+34}" stroke="{BORDER}"/>'
+            + "".join(f'<circle cx="{TX+20+i*16}" cy="{TY+17}" r="5" fill="{c}"/>' for i, c in enumerate(["#ff5f57", "#febc2e", "#28c840"]))
+            + f'<text x="{TX+TW/2+12}" y="{TY+22}" font-size="12" fill="{TEXT}" class="mono" text-anchor="middle">GET /api/perfil</text>'
+            f'<text x="{TX+TW-16}" y="{TY+22}" font-size="11.5" fill="{ACCENT}" class="mono" text-anchor="end">200 OK</text></g>']
+    for i, segs in enumerate(json_lines):
+        spans = "".join(f'<tspan fill="{c}">{escape(t)}</tspan>' for t, c in segs)
+        term.append(f'<g class="fade" {delay(1.0 + i*0.14)}><text x="{TX+20}" y="{TY+62+i*22}" font-size="13" '
+                    f'class="mono" xml:space="preserve">{spans}</text></g>')
+    cur_y = TY + 62 + (len(json_lines) - 1) * 22
+    term.append(f'<rect x="{TX+34}" y="{cur_y-11}" width="8" height="14" fill="{ACCENT}" '
+                f'style="animation:blink 1s steps(1) infinite {1.0 + len(json_lines)*0.14:.2f}s"/>')
     body = f"""
     <defs>
       <radialGradient id="glow" cx="80%" cy="45%" r="55%">
         <stop offset="0" stop-color="{ACCENT}" stop-opacity="0.10"/><stop offset="1" stop-color="{ACCENT}" stop-opacity="0"/>
       </radialGradient>
       <clipPath id="round"><rect x="0.5" y="0.5" width="{W-1}" height="{H-1}" rx="18"/></clipPath>
-      <clipPath id="avatar"><circle cx="{cx_}" cy="{cy_}" r="{r}"/></clipPath>
       <linearGradient id="bar" x1="0" x2="1"><stop offset="0" stop-color="{ACCENT}"/><stop offset="1" stop-color="{SKY}"/></linearGradient>
     </defs>
     {card_bg(W, H, 18)}
@@ -238,16 +262,7 @@ def header():
         <tspan dx="10" fill="{BORDER}">|</tspan><tspan dx="10">Medellín, Colombia</tspan>
       </text>
     </g>
-    <g>
-      <circle cx="{cx_}" cy="{cy_}" r="{r+30}" fill="none" stroke="{BORDER}" stroke-dasharray="4 6">
-        <animateTransform attributeName="transform" type="rotate" from="0 {cx_} {cy_}" to="360 {cx_} {cy_}" dur="40s" repeatCount="indefinite"/>
-      </circle>
-      <g><circle cx="{cx_}" cy="{cy_ - r - 30}" r="5" fill="{ACCENT}"/>
-        <animateTransform attributeName="transform" type="rotate" from="0 {cx_} {cy_}" to="360 {cx_} {cy_}" dur="24s" repeatCount="indefinite"/></g>
-      <circle cx="{cx_}" cy="{cy_}" r="{r+8}" fill="{ACCENT}" fill-opacity="0.06"/>
-      <image href="{photo}" x="{cx_-r}" y="{cy_-r}" width="{2*r}" height="{2*r}" preserveAspectRatio="xMidYMid slice" clip-path="url(#avatar)"/>
-      <circle cx="{cx_}" cy="{cy_}" r="{r}" fill="none" stroke="{ACCENT}" stroke-width="2"/>
-    </g>
+    {''.join(term)}
     """
     write("header.svg", svg(W, H, body, label="Yeison García, Desarrollador de Software Backend. Programador Backend en Mántum Tecnología, Medellín, Colombia."))
 
