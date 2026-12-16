@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="250" viewBox="0 0 1000 250" role="img" aria-label="Ponte en contacto"><style>
+  .sans{font-family:'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif} .head{font-family:'Space Grotesk','Segoe UI',Helvetica,Arial,sans-serif;font-weight:700} .mono{font-family:'Fira Code',Consolas,'Courier New',monospace}
+  .fade{opacity:0;animation:fadeUp .8s cubic-bezier(.2,.8,.2,1) forwards}
+  .pop{opacity:0;transform-box:fill-box;transform-origin:center;animation:pop .6s cubic-bezier(.3,1.4,.5,1) forwards}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+  @keyframes blink{50%{opacity:0}}
+  @media (prefers-reduced-motion: reduce){.fade,.pop{animation:none;opacity:1}}
+</style><rect x="0.5" y="0.5" width="999" height="249" rx="16" fill="#0a192f" stroke="#233554"/><g class="fade"><text x="40" y="46" font-size="20" fill="#64ffda" class="mono">08.</text><text x="92" y="46" font-size="26" fill="#ccd6f6" class="head">¿Qué sigue?</text><line x1="262" y1="37" x2="582" y2="37" stroke="#233554"/></g><g class="fade" style="animation-delay:0.20s"><text x="500.0" y="128" font-size="48" fill="#ccd6f6" class="head" text-anchor="middle">Ponte en contacto</text></g><g class="fade" style="animation-delay:0.35s"><text x="500.0" y="172" font-size="15.5" fill="#8892b0" class="sans" text-anchor="middle">Si tienes una oportunidad o un proyecto en el que pueda aportar desde el backend,</text><text x="500.0" y="197" font-size="15.5" fill="#8892b0" class="sans" text-anchor="middle">escríbeme y te respondo lo antes posible.</text></g></svg>

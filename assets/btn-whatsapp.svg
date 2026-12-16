@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="143" height="46" viewBox="0 0 143 46" role="img" aria-label="WhatsApp"><style>
+  .sans{font-family:'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif} .head{font-family:'Space Grotesk','Segoe UI',Helvetica,Arial,sans-serif;font-weight:700} .mono{font-family:'Fira Code',Consolas,'Courier New',monospace}
+  .fade{opacity:0;animation:fadeUp .8s cubic-bezier(.2,.8,.2,1) forwards}
+  .pop{opacity:0;transform-box:fill-box;transform-origin:center;animation:pop .6s cubic-bezier(.3,1.4,.5,1) forwards}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+  @keyframes blink{50%{opacity:0}}
+  @media (prefers-reduced-motion: reduce){.fade,.pop{animation:none;opacity:1}}
+</style><rect x="0.5" y="0.5" width="142" height="45" rx="8" fill="#0a192f" stroke="#64ffda"/><g transform="translate(20,14.0) scale(0.75)" fill="none" stroke="#64ffda" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></g><text x="85.5" y="28.5" font-size="15" font-weight="700" fill="#64ffda" class="head" text-anchor="middle">WhatsApp</text></svg>
